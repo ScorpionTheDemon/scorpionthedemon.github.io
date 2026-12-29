@@ -32,6 +32,7 @@ footer{text-align:center;padding:72px 16px 32px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 nav a[aria-current]{background:var(--violet);color:var(--void)}
 h1 img{display:block;margin:auto;width:min(420px,90vw);height:auto}
+#gallery img{pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 </style>
 </head>
 <body>
@@ -68,7 +69,7 @@ h1 img{display:block;margin:auto;width:min(420px,90vw);height:auto}
   <section id="art">
     <h2>Art gallery</h2>
     <div class="gallery" id="gallery"></div>
-    <p><br>Model design, art and rigging by <a href="https://vgen.co/Rachel_Reyn">Reyn Studio</a>. Share fan art with #ScorpiArt.</p>
+    <p><br>Model design and rigging by <a href="https://vgen.co/Rachel_Reyn">Reyn Studio</a>. Share fan art with #ScorpiArt.</p>
   </section>
 
   <section id="links">
@@ -84,8 +85,13 @@ const CHANNEL = "scorpionthedemon";
 // Shown when you're offline. Listed in order of priority.
 const SMARTIES = ["mookei","peach","froggyhoppins","YokaSiri","KitsuAisu","DeliciaRin","Boesschen","Nyansie","imzenu","SunshiSunshu","Kabooks","Emi_does_crime"];
 
-// Upload pictures next to index.html, then list their names, like ["art1.png", "art2.png"]
-const ART = [];
+// Upload pictures next to index.html, then add a line here for each one
+const ART = [
+  { file: "art1.webp", artist: "VeeRyna", link: "https://vgen.co/VeeRyna/service/stained-glass-art-skeb-suprise-me-/b1a8a0cd-ed73-4cd0-9fb3-73caed00fbec" },
+  { file: "art2.webp", artist: "SeriZEPHYR", link: "https://vgen.co/SeriZEPHYR/service/tini-chibi/1e20c39e-7c46-4c32-be11-c02affe68cda" },
+  { file: "art3.webp", artist: "ThaliaFrais", link: "https://vgen.co/ThaliaFrais/service/chibi-full-body/a9a6a0a0-c38a-4231-bc83-468973a479ee" },
+  { file: "art4.webp", artist: "shiredora", link: "https://vgen.co/shiredora/service/a-trainer-s-journey-pok-mon-art-based-on-your-idea/2b89e312-a733-4ea7-8c08-34eeabb5ff13" }
+];
 
 // Paste links between the quotes. Empty ones stay hidden.
 const SOCIALS = {
@@ -142,9 +148,13 @@ for (const [name, url] of Object.entries(SOCIALS)) {
   document.getElementById("socials").append(a);
 }
 
-for (const file of ART) {
-  const img = Object.assign(document.createElement("img"), { src: file, alt: "Artwork", loading: "lazy" });
-  document.getElementById("gallery").append(img);
+for (const { file, artist, link } of ART) {
+  const figure = document.createElement("figure");
+  const img = Object.assign(document.createElement("img"), { src: file, alt: `Art by ${artist}`, loading: "lazy" });
+  const caption = document.createElement("figcaption");
+  caption.append("Art by ", Object.assign(document.createElement("a"), { href: link, textContent: artist, target: "_blank", rel: "noopener" }));
+  figure.append(img, caption);
+  document.getElementById("gallery").append(figure);
 }
 
 // Each section has its own tab. Home shows only the stream and chat.
@@ -159,6 +169,11 @@ function showTab() {
 }
 addEventListener("hashchange", showTab);
 showTab();
+
+// Discourage saving art: no right-click menu or dragging in the gallery
+for (const type of ["contextmenu", "dragstart"]) {
+  document.getElementById("gallery").addEventListener(type, e => e.preventDefault());
+}
 </script>
 </body>
 </html>
