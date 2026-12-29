@@ -33,6 +33,11 @@ footer{text-align:center;padding:72px 16px 32px}
 nav a[aria-current]{background:var(--violet);color:var(--void)}
 h1 img{display:block;margin:auto;width:min(420px,90vw);height:auto}
 #gallery img{pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#gallery button{display:block;width:100%;border:0;background:none;cursor:zoom-in;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+#viewer{margin:auto;padding:12px;background:var(--rock);border:3px solid var(--violet);max-width:96vw;max-height:96vh;text-align:center}
+#viewer::backdrop{background:rgba(0,0,0,.85)}
+#bigImg{display:block;max-width:100%;max-height:80vh;margin:auto;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#viewer button{margin-top:10px;padding:6px 16px;font:inherit;cursor:pointer}
 </style>
 </head>
 <body>
@@ -78,6 +83,11 @@ h1 img{display:block;margin:auto;width:min(420px,90vw);height:auto}
   </section>
 </main>
 
+<dialog id="viewer" aria-label="Enlarged art">
+  <img id="bigImg" alt="Enlarged art">
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+
 <script>
 // ===== EDIT THESE =====
 const CHANNEL = "scorpionthedemon";
@@ -89,7 +99,7 @@ const SMARTIES = ["mookei","peach","froggyhoppins","YokaSiri","KitsuAisu","Delic
 const ART = [
   { file: "art1.webp", artist: "VeeRyna", link: "https://vgen.co/VeeRyna/service/stained-glass-art-skeb-suprise-me-/b1a8a0cd-ed73-4cd0-9fb3-73caed00fbec" },
   { file: "art2.webp", artist: "SeriZEPHYR", link: "https://vgen.co/SeriZEPHYR/service/tini-chibi/1e20c39e-7c46-4c32-be11-c02affe68cda" },
-  { file: "art3.webp", artist: "ThaliaFrais", link: "https://vgen.co/ThaliaFrais/service/chibi-full-body/a9a6a0a0-c38a-4231-bc83-468973a479ee" },
+  { file: "art3.webp", artist: "ThaliaFrais", friend: "MarggyonVT", friendLink: "https://www.twitch.tv/marggyonvt", link: "https://vgen.co/ThaliaFrais/service/chibi-full-body/a9a6a0a0-c38a-4231-bc83-468973a479ee" },
   { file: "art4.webp", artist: "shiredora", link: "https://vgen.co/shiredora/service/a-trainer-s-journey-pok-mon-art-based-on-your-idea/2b89e312-a733-4ea7-8c08-34eeabb5ff13" }
 ];
 
@@ -148,12 +158,19 @@ for (const [name, url] of Object.entries(SOCIALS)) {
   document.getElementById("socials").append(a);
 }
 
-for (const { file, artist, link } of ART) {
+for (const { file, artist, link, friend, friendLink } of ART) {
   const figure = document.createElement("figure");
   const img = Object.assign(document.createElement("img"), { src: file, alt: `Art by ${artist}`, loading: "lazy" });
   const caption = document.createElement("figcaption");
   caption.append("Art by ", Object.assign(document.createElement("a"), { href: link, textContent: artist, target: "_blank", rel: "noopener" }));
-  figure.append(img, caption);
+  if (friend) caption.append(document.createElement("br"), "Featuring ", Object.assign(document.createElement("a"), { href: friendLink, textContent: friend, target: "_blank", rel: "noopener" }));
+  const open = Object.assign(document.createElement("button"), { type: "button", ariaLabel: `Enlarge art by ${artist}` });
+  open.append(img);
+  open.onclick = () => {
+    document.getElementById("bigImg").src = file;
+    document.getElementById("viewer").showModal();
+  };
+  figure.append(open, caption);
   document.getElementById("gallery").append(figure);
 }
 
@@ -172,8 +189,10 @@ showTab();
 
 // Discourage saving art: no right-click menu or dragging in the gallery
 for (const type of ["contextmenu", "dragstart"]) {
-  document.getElementById("gallery").addEventListener(type, e => e.preventDefault());
+  for (const id of ["gallery", "viewer"]) document.getElementById(id).addEventListener(type, e => e.preventDefault());
 }
+// Clicking the dark area outside the picture closes it
+document.getElementById("viewer").addEventListener("click", e => { if (e.target.id === "viewer") e.target.close(); });
 </script>
 </body>
 </html>
