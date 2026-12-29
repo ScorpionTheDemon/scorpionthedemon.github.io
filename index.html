@@ -38,6 +38,9 @@ h1 img{display:block;margin:auto;width:min(420px,90vw);height:auto}
 #viewer::backdrop{background:rgba(0,0,0,.85)}
 #bigImg{display:block;max-width:100%;max-height:80vh;margin:auto;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #viewer button{margin-top:10px;padding:6px 16px;font:inherit;cursor:pointer}
+#search{font:inherit;width:min(420px,100%);padding:8px 12px;margin-bottom:20px;background:var(--rock);color:var(--text);border:2px solid var(--violet)}
+#gallery .tags{display:flex;flex-wrap:wrap;gap:6px}
+#gallery .tags button{width:auto;font:16px 'Pixelify Sans',monospace;padding:2px 8px;background:var(--rock);color:var(--gold);cursor:pointer}
 </style>
 </head>
 <body>
@@ -73,8 +76,10 @@ h1 img{display:block;margin:auto;width:min(420px,90vw);height:auto}
 
   <section id="art">
     <h2>Art gallery</h2>
+    <input id="search" type="search" placeholder="Search tags or artist" aria-label="Search art">
     <div class="gallery" id="gallery"></div>
     <p><br>Model design and rigging by <a href="https://vgen.co/Rachel_Reyn">Reyn Studio</a>. Share fan art with #ScorpiArt.</p>
+    <p class="links"><br><a href="https://x.com/search?q=%23ScorpiArt&f=live" target="_blank" rel="noopener">See #ScorpiArt on X</a></p>
   </section>
 
   <section id="links">
@@ -97,10 +102,10 @@ const SMARTIES = ["mookei","peach","froggyhoppins","YokaSiri","KitsuAisu","Delic
 
 // Upload pictures next to index.html, then add a line here for each one
 const ART = [
-  { file: "art1.webp", artist: "VeeRyna", link: "https://vgen.co/VeeRyna/service/stained-glass-art-skeb-suprise-me-/b1a8a0cd-ed73-4cd0-9fb3-73caed00fbec" },
-  { file: "art2.webp", artist: "SeriZEPHYR", link: "https://vgen.co/SeriZEPHYR/service/tini-chibi/1e20c39e-7c46-4c32-be11-c02affe68cda" },
-  { file: "art3.webp", artist: "ThaliaFrais", friend: "MarggyonVT", friendLink: "https://www.twitch.tv/marggyonvt", link: "https://vgen.co/ThaliaFrais/service/chibi-full-body/a9a6a0a0-c38a-4231-bc83-468973a479ee" },
-  { file: "art4.webp", artist: "shiredora", link: "https://vgen.co/shiredora/service/a-trainer-s-journey-pok-mon-art-based-on-your-idea/2b89e312-a733-4ea7-8c08-34eeabb5ff13" }
+  { file: "art1.webp", tags: "stained-glass portrait", artist: "VeeRyna", link: "https://vgen.co/VeeRyna/service/stained-glass-art-skeb-suprise-me-/b1a8a0cd-ed73-4cd0-9fb3-73caed00fbec" },
+  { file: "art2.webp", tags: "chibi wings tail", artist: "SeriZEPHYR", link: "https://vgen.co/SeriZEPHYR/service/tini-chibi/1e20c39e-7c46-4c32-be11-c02affe68cda" },
+  { file: "art3.webp", tags: "chibi pokemon duo marggyonvt", artist: "ThaliaFrais", friend: "MarggyonVT", friendLink: "https://www.twitch.tv/marggyonvt", link: "https://vgen.co/ThaliaFrais/service/chibi-full-body/a9a6a0a0-c38a-4231-bc83-468973a479ee" },
+  { file: "art4.webp", tags: "pokemon cafe scene", artist: "shiredora", link: "https://vgen.co/shiredora/service/a-trainer-s-journey-pok-mon-art-based-on-your-idea/2b89e312-a733-4ea7-8c08-34eeabb5ff13" }
 ];
 
 // Paste links between the quotes. Empty ones stay hidden.
@@ -158,7 +163,7 @@ for (const [name, url] of Object.entries(SOCIALS)) {
   document.getElementById("socials").append(a);
 }
 
-for (const { file, artist, link, friend, friendLink } of ART) {
+for (const { file, tags, artist, link, friend, friendLink } of ART) {
   const figure = document.createElement("figure");
   const img = Object.assign(document.createElement("img"), { src: file, alt: `Art by ${artist}`, loading: "lazy" });
   const caption = document.createElement("figcaption");
@@ -170,13 +175,44 @@ for (const { file, artist, link, friend, friendLink } of ART) {
     document.getElementById("bigImg").src = file;
     document.getElementById("viewer").showModal();
   };
-  figure.append(open, caption);
+  const list = tags.split(" ");
+  figure.dataset.find = `${tags} ${artist}`.toLowerCase();
+  const extras = document.createElement("div");
+  extras.className = "tags";
+  for (const tag of list) {
+    const b = Object.assign(document.createElement("button"), { type: "button", textContent: tag });
+    b.onclick = () => filterArt(tag);
+    extras.append(b);
+  }
+  const share = Object.assign(document.createElement("button"), { type: "button", textContent: "Copy link" });
+  share.onclick = async () => {
+    const url = `${location.origin}${location.pathname}#art=${file}`;
+    try { await navigator.clipboard.writeText(url); share.textContent = "Copied"; }
+    catch { share.textContent = url; }
+  };
+  extras.append(share);
+  figure.append(open, caption, extras);
   document.getElementById("gallery").append(figure);
 }
 
 // Each section has its own tab. Home shows only the stream and chat.
+function filterArt(text) {
+  document.getElementById("search").value = text;
+  const words = text.toLowerCase().split(" ").filter(Boolean);
+  for (const f of document.querySelectorAll("#gallery figure")) f.hidden = !words.every(w => f.dataset.find.includes(w));
+}
+document.getElementById("search").addEventListener("input", e => filterArt(e.target.value));
+
 function showTab() {
-  const tab = ["#about", "#art", "#links"].includes(location.hash) ? location.hash : "#live";
+  // A shared link looks like #art=art2.webp and opens that picture
+  const shared = location.hash.startsWith("#art=") ? location.hash.slice(5) : "";
+  const hash = shared ? "#art" : location.hash;
+  const tab = ["#about", "#art", "#links"].includes(hash) ? hash : "#live";
+  if (ART.some(a => a.file === shared)) {
+    document.getElementById("bigImg").src = shared;
+    const box = document.getElementById("viewer");
+    if (!box.open) box.showModal();
+  }
   for (const s of document.querySelectorAll("main section")) s.hidden = "#" + s.id !== tab;
   for (const a of document.querySelectorAll("nav a")) {
     if (a.hash === tab) a.setAttribute("aria-current", "page");
