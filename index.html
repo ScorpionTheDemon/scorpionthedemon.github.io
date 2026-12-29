@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scorpion The Demon</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans&display=swap" rel="stylesheet">
+<style>
+:root{--void:#0d0418;--rock:#251040;--violet:#a855f7;--text:#eadcff;--gold:#e8c35a;--red:#b3263e}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 50% 0,#3b1466,var(--void) 60%) fixed var(--void);color:var(--text);font:20px/1.6 'Pixelify Sans',monospace}
+header{text-align:center;padding:40px 16px 0}
+h1{font:clamp(18px,5vw,40px)/1.6 'Press Start 2P',monospace;text-shadow:3px 3px var(--red),0 0 24px var(--violet)}
+nav{margin-top:24px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+a{color:var(--gold)}
+nav a,.links a{background:var(--rock);padding:8px 16px;text-decoration:none;border-bottom:5px solid var(--violet)}
+a:hover,a:focus-visible{background:var(--violet);color:var(--void)}
+main{max-width:1200px;margin:auto;padding:0 16px}
+section{padding-top:72px}
+h2{font:16px/1.8 'Press Start 2P',monospace;display:inline-block;background:var(--rock);padding:12px 20px 20px;margin-bottom:28px;clip-path:polygon(0 0,100% 0,94% 70%,70% 100%,45% 82%,20% 100%,4% 68%);transform:rotate(-2deg)}
+.stream{display:grid;grid-template-columns:minmax(0,1fr) 340px;width:min(1600px,100vw - 32px);margin-left:50%;transform:translateX(-50%);border:3px solid var(--violet);background:#000}
+.stream iframe{border:0;width:100%;height:100%}
+.stream #player{height:auto;aspect-ratio:16/9;min-height:300px}
+#chat{border-left:3px solid var(--violet);contain:size}
+@media(max-width:800px){.stream{grid-template-columns:1fr}#chat{contain:none;height:450px;border-left:0;border-top:3px solid var(--violet)}}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.gallery img{width:100%;aspect-ratio:1;object-fit:contain;background:var(--rock)}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+p{max-width:60ch}
+footer{text-align:center;padding:72px 16px 32px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+nav a[aria-current]{background:var(--violet);color:var(--void)}
+h1 img{display:block;margin:auto;width:min(420px,90vw);height:auto}
+</style>
+</head>
+<body>
+
+<header>
+  <h1><img src="logo.webp" alt="Scorpion The Demon" width="520" height="317"></h1>
+  <nav>
+    <a href="#live">Home</a>
+    <a href="#about">About</a>
+    <a href="#art">Art gallery</a>
+    <a href="#links">Socials</a>
+  </nav>
+</header>
+
+<main>
+  <section id="live">
+    <h2 id="streamTitle">Stream</h2>
+    <div class="stream">
+      <iframe id="player" title="Twitch stream" allowfullscreen></iframe>
+      <iframe id="chat" title="Twitch chat"></iframe>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About me</h2>
+    <p>I'm ScorpionTheDemon (Scorpion, or Scorp), an independent VTuber from the United States. I debuted on May 21, 2025. I stream all kinds of games, with plenty of jokes, roleplay and chatting along the way. My community is the Netherbound 🦂</p>
+    <p><br>I like Pokémon, anime, trading card games, RPGs, tabletop games, fantasy and memes.</p>
+    <h2 style="margin-top:36px">My character</h2>
+    <p>A skeletal shadow archdemon samurai, born in the Umbral Abyss, where demons are forged through endless conflict. I learned the blade and the abyssal arts, but all that violence left me empty.</p>
+    <p><br>So I tempered my rage like folded steel and found that real strength is in the bonds you keep. Now my battles are games and contests of wit, and I guard my friendships fiercely.</p>
+  </section>
+
+  <section id="art">
+    <h2>Art gallery</h2>
+    <div class="gallery" id="gallery"></div>
+    <p><br>Model design, art and rigging by <a href="https://vgen.co/Rachel_Reyn">Reyn Studio</a>. Share fan art with #ScorpiArt.</p>
+  </section>
+
+  <section id="links">
+    <h2>Socials</h2>
+    <div class="links" id="socials"></div>
+  </section>
+</main>
+
+<footer>Thanks for visiting the Distortion World.</footer>
+
+<script>
+// ===== EDIT THESE =====
+const CHANNEL = "scorpionthedemon";
+
+// Shown when you're offline. Listed in order of priority.
+const SMARTIES = ["mookei","peach","froggyhoppins","YokaSiri","KitsuAisu","DeliciaRin","Boesschen","Nyansie","imzenu","SunshiSunshu","Kabooks","Emi_does_crime"];
+
+// Upload pictures next to index.html, then list their names, like ["art1.png", "art2.png"]
+const ART = [];
+
+// Paste links between the quotes. Empty ones stay hidden.
+const SOCIALS = {
+  Twitch: "https://www.twitch.tv/scorpionthedemon",
+  YouTube: "https://www.youtube.com/@ScorpionTheDemonVT",
+  Kick: "https://kick.com/scorpionthedemon",
+  X: "https://x.com/Scorpion__Demon",
+  Bluesky: "https://bsky.app/profile/scorpionthedemon.bsky.social",
+  Throne: "https://throne.com/scorpionthedemon",
+  Tips: "https://streamlabs.com/scorpionthedemon/tip",
+  Streamloots: "https://www.streamloots.com/scorpionthedemon",
+  Discord: ""
+};
+// ===== STOP EDITING =====
+
+const host = location.hostname || "localhost";
+let showing = "";
+
+function show(user) {
+  if (user === showing) return;
+  showing = user;
+  document.getElementById("player").src = `https://player.twitch.tv/?channel=${user}&parent=${host}&muted=true`;
+  document.getElementById("chat").src = `https://www.twitch.tv/embed/${user}/chat?parent=${host}&darkpopout`;
+  document.getElementById("streamTitle").textContent = user === CHANNEL ? "Stream" : `Smarties live: ${user}`;
+}
+
+// Asks the free DecAPI service. A live channel returns a time such as "2 hours, 5 minutes".
+async function isLive(user) {
+  try {
+    const r = await fetch(`https://decapi.me/twitch/uptime/${user.toLowerCase()}`);
+    return r.ok && /^\d+ (second|minute|hour|day|week)/.test(await r.text());
+  } catch { return false; }
+}
+
+async function check() {
+  if (await isLive(CHANNEL)) return show(CHANNEL);
+  // Stay with the current Smartie until their stream ends
+  if (showing && showing !== CHANNEL && await isLive(showing)) return;
+  for (const user of SMARTIES) {
+    if (await isLive(user)) return show(user);
+  }
+  show(CHANNEL);
+}
+
+async function loop() {
+  await check();
+  setTimeout(loop, 120000);
+}
+loop();
+
+for (const [name, url] of Object.entries(SOCIALS)) {
+  if (!url) continue;
+  const a = Object.assign(document.createElement("a"), { href: url, textContent: name, target: "_blank", rel: "noopener" });
+  document.getElementById("socials").append(a);
+}
+
+for (const file of ART) {
+  const img = Object.assign(document.createElement("img"), { src: file, alt: "Artwork", loading: "lazy" });
+  document.getElementById("gallery").append(img);
+}
+
+// Each section has its own tab. Home shows only the stream and chat.
+function showTab() {
+  const tab = ["#about", "#art", "#links"].includes(location.hash) ? location.hash : "#live";
+  for (const s of document.querySelectorAll("main section")) s.hidden = "#" + s.id !== tab;
+  for (const a of document.querySelectorAll("nav a")) {
+    if (a.hash === tab) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  }
+  scrollTo(0, 0);
+}
+addEventListener("hashchange", showTab);
+showTab();
+</script>
+</body>
+</html>
