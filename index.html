@@ -41,6 +41,17 @@ h1 img{display:block;margin:auto;width:min(420px,90vw);height:auto}
 #search{font:inherit;width:min(420px,100%);padding:8px 12px;margin-bottom:20px;background:var(--rock);color:var(--text);border:2px solid var(--violet)}
 #gallery .tags{display:flex;flex-wrap:wrap;gap:6px}
 #gallery .tags button{width:auto;font:16px 'Pixelify Sans',monospace;padding:2px 8px;background:var(--rock);color:var(--gold);cursor:pointer}
+#socials{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:16px}
+@media(max-width:400px){#socials{gap:8px;font-size:16px}}
+#socials a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px 8px}
+#socials svg{width:40px;height:40px;fill:currentColor}
+#sheet{display:block;width:min(640px,100%);margin-top:20px;padding:0;border:3px solid var(--violet);background:none;cursor:zoom-in}
+#sheet img{display:block;width:100%;pointer-events:none}
+#sheet,#sheet img{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#socials .logo{width:40px;height:40px;background:currentColor;-webkit-mask:var(--logo) center/contain no-repeat;mask:var(--logo) center/contain no-repeat}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0}
+.zoom{padding:0;border:3px solid var(--violet);background:#fff;cursor:zoom-in;-webkit-touch-callout:none;user-select:none}
+.zoom img{display:block;width:100%;pointer-events:none}
 </style>
 </head>
 <body>
@@ -52,6 +63,8 @@ h1 img{display:block;margin:auto;width:min(420px,90vw);height:auto}
     <a href="#about">About</a>
     <a href="#art">Art gallery</a>
     <a href="#links">Socials</a>
+    <a href="#collab">Collab</a>
+    <a href="#merch">Merch</a>
   </nav>
 </header>
 
@@ -86,6 +99,24 @@ h1 img{display:block;margin:auto;width:min(420px,90vw);height:auto}
     <h2>Socials</h2>
     <div class="links" id="socials"></div>
   </section>
+
+  <section id="collab">
+    <h2>Collab</h2>
+    <p>Fellow VTuber and want to collab? Here's my sheet. Send me a message on <a href="https://discordapp.com/invite/WmG8uR8mHe" target="_blank" rel="noopener">Discord</a>.</p>
+    <button type="button" id="sheet" aria-label="Enlarge collab sheet"><img src="collab.webp" alt="Scorpion's collab sheet: online or offline collabs, EST, he/him, 18+ content, on Twitch, YouTube and more, with games played and wanted"></button>
+  </section>
+
+  <section id="merch">
+    <h2>Merch</h2>
+    <p><strong>Scorpion's Shadow Baseball Cap · $23 USD</strong><br>Wear the shadows! Scorpion, cards in hand, on a structured mid-profile cap with an adjustable snap back. Made to order. Logo art by <a href="https://vgen.co/sarahwidiart" target="_blank" rel="noopener">sarahwidiart</a>.</p>
+    <div class="shots">
+      <button type="button" class="zoom" aria-label="Enlarge hat picture 1"><img src="https://imgproxy.fourthwall.dev/tUydCdQlIWYOmUskZQ8P_xmwFVERd648Utjfg997nIU/w:1920/sm:1/enc/tXrIiMsFglM8M84Q/w7RYKw8Y9iFIePFd/BiPB_fVB3iELy09v/cDywRZ5SMAjInHeD/Iy78L0h3qMGZFBMF/ecamPGEuGqkTwVaD/Ea9JJnmuGza3ZNtl/R9wjiUFoq0UY0XN-/wjEQH29cQNANHiM9/TahB7i5KEHeoMNiM/02owxJCVuJpRvOGI/Wo6sxMOWnmxbE7gY/MzCSe6__49PBh1GZ/wPv8lrTDyksCqSUo/M3VjhpECiTo.webp" alt="Scorpion's Shadow Baseball Cap, view 1" loading="lazy"></button>
+      <button type="button" class="zoom" aria-label="Enlarge hat picture 2"><img src="https://imgproxy.fourthwall.dev/y2ghCpG3owpr92Re7cbxwwuLMksOGTOhBO77Dv9rdBE/w:1920/sm:1/enc/Dn7aHwljeaMluNMY/dvOIPiN-rDiP_Uvi/WhJNz0ZC37BmTMm3/Eo6qCBJgYsEZujy6/Ky1vg-5PLdRlC40l/J-AXSA0GPKtMTmiX/ZTehByAOCygkXXxG/jcyx0CNCnY8xOvll/QtD6IYpjknP8ktIF/H91CvpXOKIXSHOxu/dhG2MEJWepd6R8EW/Pp3Ji0CjBShuEsl2/lcei6GPT69os1KLC/sknXl8IcUPD7bVmH/o84U43RWBRY.webp" alt="Scorpion's Shadow Baseball Cap, view 2" loading="lazy"></button>
+      <button type="button" class="zoom" aria-label="Enlarge hat picture 3"><img src="https://imgproxy.fourthwall.dev/zgCL5TldgQ02NQmYTPMcMY8DK0hn3sV4Kd7dk4d258k/w:1920/sm:1/enc/fbB9KIa2rgqNDBdN/hKDyRc83rCBUnYFI/StrJX6_mzEZOrMnc/vuinZCzEKKYWqCGn/sCR-ESfk8fIEF2NK/xGoINFaaKg8jJ7YN/lj0kPSz7PCDMWb6s/OzWQxlTF_LrnzTuj/k-zcfiJrHuRYrCTD/GCoR4-_rLI3SZ_85/o_hUTNYS2p8fcfP-/reYeH4_IZEvjXGqG/IXEopzMsbb0r1aRj/_hwMwP-wpmrjbmKT/GFxADO6oqqY.webp" alt="Scorpion's Shadow Baseball Cap, view 3" loading="lazy"></button>
+      <button type="button" class="zoom" aria-label="Enlarge hat picture 4"><img src="https://imgproxy.fourthwall.dev/rPyOS0fsswe11kBOJK2fFJImqoyZgAl9HmpTxtlobyc/w:1920/sm:1/enc/-hSjXTKn3e9pTdjb/Mz_Gs-WXQ4329hyc/LAdst6L8vLRj92aV/77BbmydRHdxBYEVp/BaOw4U_VNgdrcT0l/W-YnIGbWQBCvLsIw/xj2BY2Ou60RveH6N/30EzFRoFuB4MwsKW/gEwBqNgCwTn91d4g/wKA_WAW1xr9mxoiq/h-g-aPqkcplOOkP2/f4kLSJhcqwtS84LC/QC3103LteMGcKxd_/KcWnH8SpDRtjUBu0/o3wI8phuxyc.webp" alt="Scorpion's Shadow Baseball Cap, view 4" loading="lazy"></button>
+    </div>
+    <p class="links"><a href="https://scorpionthedemon-shop.fourthwall.com/products/scorpions-shadow-baseball-cap" target="_blank" rel="noopener">Get the hat</a></p>
+  </section>
 </main>
 
 <dialog id="viewer" aria-label="Enlarged art">
@@ -118,7 +149,7 @@ const SOCIALS = {
   Throne: "https://throne.com/scorpionthedemon",
   Tips: "https://streamlabs.com/scorpionthedemon/tip",
   Streamloots: "https://www.streamloots.com/scorpionthedemon",
-  Discord: ""
+  Discord: "https://discordapp.com/invite/WmG8uR8mHe"
 };
 // ===== STOP EDITING =====
 
@@ -157,9 +188,27 @@ async function loop() {
 }
 loop();
 
+const ICONS = {
+  Twitch: "M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z",
+  YouTube: "M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z",
+  Kick: "M1.333 0h8v5.333H12V2.667h2.667V0h8v8H20v2.667h-2.667v2.666H20V16h2.667v8h-8v-2.667H12v-2.666H9.333V24h-8Z",
+  X: "M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z",
+  Bluesky: "M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026",
+  Discord: "M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z",
+  Throne: "M4 8h16v4H4zM5 13h6v8H5zM13 13h6v8h-6zM8 3l4 4 4-4 1 1-4 4h-2L7 4z",
+  Tips: "M8.6878 1.3459a1.365 1.365 0 0 0-.2734.0058c-.528.066-1.0133.1616-1.4843.3086A10.0568 10.0568 0 0 0 .3208 8.2697c-.147.471-.2445.9583-.3105 1.4863-.091.734.431 1.4041 1.166 1.4961.734.091 1.404-.43 1.496-1.164.05-.406.119-.7316.209-1.0196A7.3736 7.3736 0 0 1 7.727 4.221c.288-.09.6145-.157 1.0195-.207.735-.092 1.255-.7631 1.164-1.4981a1.3394 1.3394 0 0 0-1.2226-1.17Zm4.0488 5.2226c-2.629 0-3.9432.0007-4.9472.5117A4.684 4.684 0 0 0 5.7406 9.131c-.512 1.004-.5117 2.3183-.5117 4.9473v4.289c0 1.502-.001 2.2542.291 2.8282.257.505.6679.9149 1.1719 1.1719.574.292 1.326.291 2.828.291h6.9706c2.628 0 3.9442.0012 4.9472-.5098a4.6883 4.6883 0 0 0 2.0507-2.0508c.512-1.004.5117-2.3182.5117-4.9472v-1.0723c0-2.629.0003-3.9433-.5117-4.9473a4.6883 4.6883 0 0 0-2.0507-2.0508c-1.003-.511-2.3193-.5117-4.9472-.5117zm.537 6.7051c.741 0 1.3399.5998 1.3399 1.3398v2.6836c0 .74-.5988 1.3399-1.3398 1.3399-.74 0-1.3418-.5999-1.3418-1.3399v-2.6836c0-.74.6018-1.3398 1.3418-1.3398zm5.3632 0c.74 0 1.3399.5998 1.3399 1.3398v2.6836c0 .74-.5999 1.3399-1.3399 1.3399-.741 0-1.3398-.5999-1.3398-1.3399v-2.6836c0-.74.5989-1.3398 1.3398-1.3398z",
+  Streamloots: "M4 8h16v4H4zM5 13h6v8H5zM13 13h6v8h-6zM8 3l4 4 4-4 1 1-4 4h-2L7 4z"
+};
+const LOGOS = {
+  Throne: "data:image/png;base64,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",
+  Streamloots: "data:image/png;base64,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"
+};
 for (const [name, url] of Object.entries(SOCIALS)) {
   if (!url) continue;
   const a = Object.assign(document.createElement("a"), { href: url, textContent: name, target: "_blank", rel: "noopener" });
+  a.insertAdjacentHTML("afterbegin", LOGOS[name]
+    ? `<span class="logo" style="--logo:url(${LOGOS[name]})"></span>`
+    : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[name] || ""}"/></svg>`);
   document.getElementById("socials").append(a);
 }
 
@@ -196,6 +245,16 @@ for (const { file, tags, artist, link, friend, friendLink } of ART) {
 }
 
 // Each section has its own tab. Home shows only the stream and chat.
+document.getElementById("sheet").onclick = () => {
+  document.getElementById("bigImg").src = "collab.webp";
+  document.getElementById("viewer").showModal();
+};
+
+for (const b of document.querySelectorAll(".zoom")) b.onclick = () => {
+  document.getElementById("bigImg").src = b.firstElementChild.src;
+  document.getElementById("viewer").showModal();
+};
+
 function filterArt(text) {
   document.getElementById("search").value = text;
   const words = text.toLowerCase().split(" ").filter(Boolean);
@@ -207,7 +266,7 @@ function showTab() {
   // A shared link looks like #art=art2.webp and opens that picture
   const shared = location.hash.startsWith("#art=") ? location.hash.slice(5) : "";
   const hash = shared ? "#art" : location.hash;
-  const tab = ["#about", "#art", "#links"].includes(hash) ? hash : "#live";
+  const tab = ["#about", "#art", "#links", "#collab", "#merch"].includes(hash) ? hash : "#live";
   if (ART.some(a => a.file === shared)) {
     document.getElementById("bigImg").src = shared;
     const box = document.getElementById("viewer");
@@ -225,7 +284,7 @@ showTab();
 
 // Discourage saving art: no right-click menu or dragging in the gallery
 for (const type of ["contextmenu", "dragstart"]) {
-  for (const id of ["gallery", "viewer"]) document.getElementById(id).addEventListener(type, e => e.preventDefault());
+  for (const id of ["gallery", "viewer", "collab", "merch"]) document.getElementById(id).addEventListener(type, e => e.preventDefault());
 }
 // Clicking the dark area outside the picture closes it
 document.getElementById("viewer").addEventListener("click", e => { if (e.target.id === "viewer") e.target.close(); });
